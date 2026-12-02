@@ -1,0 +1,15 @@
+name: Wisps
+version: '${project.version}'
+main: me.wisps.WispsPlugin
+api-version: '26.3'
+description: Случайно спавнящиеся виспы - Спаркл (фиолетовый) и Энергосфера
+commands:
+  wisp:
+    description: Управление виспами
+    usage: /<command> <spawn|remove|list|toggle|reload>
+    aliases: [wisps]
+    permission: wisps.admin
+permissions:
+  wisps.admin:
+    description: Спавн, удаление и управление виспами
+    default: op

@@ -1,0 +1,56 @@
+# ===== Случайный спавн =====
+random-spawn:
+  enabled: true
+  # Как часто пробовать заспавнить (в секундах)
+  interval-seconds: 300
+  # Радиус вокруг игрока: +-radius блоков по X и Z
+  radius: 100
+  # Не спавнить ближе этого расстояния к игроку (блоков)
+  min-distance-from-player: 20
+  # Шанс спавна у каждого игрока за один цикл (0.0 - 1.0)
+  chance-per-player: 0.1
+  # Максимум виспов в области +-radius вокруг игрока
+  max-per-player-area: 4
+  # Максимум виспов на всём сервере
+  max-total: 100
+  # Высота над поверхностью (блоков)
+  min-height-above-ground: 1
+  max-height-above-ground: 4
+  # Миры для спавна. Пусто = все обычные миры (Overworld)
+  worlds: []
+  # Шансы типов (относительные веса)
+  weights:
+    sparkle: 50
+    energy: 50
+
+# ===== Ручной спавн админом возле игрока (/wisp spawn <тип> [кол-во] [игрок]) =====
+admin-spawn:
+  # Виспы появляются случайно в радиусе этого числа блоков от игрока
+  radius-around-player: 8
+
+# ===== Поведение виспов =====
+wisps:
+  # Дальность, на которой игроки видят частицы виспов (блоков). Минимум 150
+  particle-range: 160
+  # Как часто обрабатывать виспов (в тиках). 5 = 4 раза в секунду
+  tick-interval: 5
+  # Нельзя убить обычным уроном (админ удаляет командой /wisp remove)
+  invulnerable: true
+  # Как часто играть звук (в тиках)
+  sound-interval-ticks: 20
+
+  # Спаркл (фиолетовый визп, Allay)
+  sparkle:
+    effect-radius: 5.0
+    effect-seconds: 2
+    regeneration-amplifier: 2
+    saturation-amplifier: 2
+
+  # Энергосфера (Vex)
+  energy:
+    damage-radius: 5.0
+    # В исходной команде /damage не было количества урона - задайте тут (2.0 = 1 сердце)
+    damage-amount: 2.0
+    damage-interval-ticks: 20
+    # Может ли Векс атаковать мечом/рывком как обычный (false = только урон от энергосферы)
+    can-attack: false
